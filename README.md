@@ -32,7 +32,7 @@
 - 수면 부족은 의사결정 능력을 떨어뜨린다 (Harrison & Horne, 2000).
 - 장시간 과제 수행은 정신적 피로를 유발한다 (Boksem & Tops, 2008).
 - 화면 작업은 시각 피로(컴퓨터 시각 증후군)와 관련된다 (Rosenfield, 2011).
-- 번아웃은 세계보건기구(WHO) ICD-11에서 질병이 아닌 '직업 관련 현상(occupational phenomenon)'으로 분류된다 (WHO, 2019).
+- 번아웃은 세계보건기구(WHO) ICD-11에서 질병이 아닌 '직업 관련 현상(occupational phenomenon)'으로 분류된다. (인용 전 원문 확인 필요)
 
 ### 2.3 해결 방향
 생활 습관 5가지를 입력하면, 뇌의 4개 영역(전전두엽·두정엽·측두엽·후두엽)이 각각 얼마나 부담을 받는지 **추정**하여 색과 보고서로 보여 준다. 목적은 진단이 아니라 **자기 인식과 예방적 행동(휴식, 수면 조정)의 유도**이다.
@@ -115,6 +115,10 @@
 .
 ├── index.html                 # 프로토타입 본체 (HTML·CSS·JS·SVG 단일 파일)
 ├── README.md                  # 본 문서
+├── tests/
+│   ├── model_reference.py     # 모델의 Python 참조 구현 (수식만 보고 독립 작성)
+│   ├── test_model.py          # 단위 테스트 (표준 라이브러리만 사용)
+│   └── compare_with_html.py   # index.html의 실제 계산과 참조 구현 대조 (Node.js 필요)
 └── docs/
     ├── 기능명세서.md           # 기능·입출력·유스케이스·요구사항
     ├── system_architecture.md # 구조, 데이터 파이프라인, 설계 결정
@@ -144,9 +148,25 @@
 
 **검증 계획 (미실시):** 자원자를 대상으로 카롤린스카 졸음 척도(KSS)와 NASA-TLX를 기록하고, 같은 날의 모델 지수와의 상관(예: Spearman)을 분석한다. 결과에 따라 가중치를 회귀로 보정한다. 인간 대상 연구에는 기관생명윤리위원회(IRB) 검토가 필요하다.
 
+### 8.1 자동 테스트 현황
+
+| 테스트 | 내용 | 결과 (2026-11-26 작업 환경에서 실행) |
+|---|---|---|
+| `tests/test_model.py` | README 계산 예시 3종, 기능명세서 요구사항 AR-01~AR-06, 수면 부채 계산 | 12개 테스트 모두 통과 |
+| `tests/compare_with_html.py` | 임의의 주간 입력 300개(각 7일)를 `index.html`의 실제 JavaScript와 Python 참조 구현에 넣어 비교 | 불일치 0개 |
+
+실행 방법 (저장소 루트에서):
+```bash
+python3 -m unittest -v tests.test_model
+python3 tests/compare_with_html.py     # Node.js가 있을 때
+```
+
+**이 테스트가 증명하는 것:** 코드가 문서의 수식과 일치하고, 점수 범위와 단조성 같은 성질을 지킨다.
+**증명하지 않는 것:** 모델이 실제 사람의 상태를 잘 추정한다는 사실 (그것은 8장의 검증 계획이 필요하다). 화면(DOM)에 대한 자동 테스트는 없다.
+
 ## 9. 개발 과정 및 AI 도구 사용 고지
 
-이 프로젝트의 코드와 문서는 생성형 AI(Claude)와 대화하며 작성했다. 개발자는 요구사항과 방향을 제시하고 결과를 검토·선택했으며, AI는 구현과 일부 설계 제안(예: 시그모이드 변환, 입력 변수 재구성)을 담당했다. 자세한 단계별 내용은 [개발일지](docs/개발일지.md)에 있다. 본 과목에서는 생성형 AI의 사용이 허용되며, 위와 같이 사용 사실을 밝힌다.
+이 프로젝트의 코드와 문서는 생성형 AI(Claude)와 대화하며 작성했다. 개발자는 요구사항과 방향을 제시하고 결과를 검토·선택했으며, AI는 구현과 일부 설계 제안(예: 시그모이드 변환, 입력 변수 재구성)을 담당했다. 자세한 단계별 내용은 [개발일지](docs/개발일지.md)에 있다. **과목의 AI 사용 규정을 확인하고 필요한 양식에 맞춰 이 절을 수정할 것.**
 
 ## 10. 참고문헌
 
@@ -155,24 +175,24 @@
 | Harrison, Y., & Horne, J. A. (2000). The impact of sleep deprivation on decision making: a review. *J Exp Psychol Appl*, 6(3), 236–249. | 데이터베이스에서 확인 |
 | Boksem, M. A. S., & Tops, M. (2008). Mental fatigue: costs and benefits. *Brain Res Rev*, 59(1), 125–139. | 데이터베이스에서 확인 |
 | Rosenfield, M. (2011). Computer vision syndrome: a review of ocular causes and potential treatments. *Ophthalmic Physiol Opt*, 31(5), 502–515. | 데이터베이스에서 확인 |
-| Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F. (2003). The cumulative cost of additional wakefulness. *Sleep*, 26(2), 117–126. | 데이터베이스에서 확인 (PubMed, doi:10.1093/sleep/26.2.117) |
-| World Health Organization. (2019, May 28). *Burn-out an "occupational phenomenon": International Classification of Diseases*. https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases | WHO 공식 페이지에서 확인 (확인일: 2026-10-29) |
-| Hart, S. G., & Staveland, L. E. (1988). Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research. In P. A. Hancock & N. Meshkati (Eds.), *Human Mental Workload* (*Advances in Psychology*, 52, pp. 139–183). North-Holland. | 확인 (도서 수록 논문, doi:10.1016/S0166-4115(08)62386-9) |
-| Åkerstedt, T., & Gillberg, M. (1990). Subjective and objective sleepiness in the active individual. *Int J Neurosci*, 52, 29–37. (검증 계획에서 사용 예정) | 확인 (doi:10.3109/00207459008994241) |
+| Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F. (2003). The cumulative cost of additional wakefulness. *Sleep*, 26(2), 117–126. | 서지 정보 확인 필요 |
+| Hart, S. G., & Staveland, L. E. (1988). Development of NASA-TLX. *Advances in Psychology*, 52, 139–183. | 서지 정보 확인 필요 |
+| Åkerstedt, T., & Gillberg, M. (1990). Subjective and objective sleepiness in the active individual. *Int J Neurosci*, 52, 29–37. (검증 계획에서 사용 예정) | 서지 정보 확인 필요 |
 
 이 문헌들은 영향의 방향을 뒷받침할 뿐 본 모델의 가중치를 제공하지 않는다.
 
 ## 11. 출처 및 라이선스
 
-- **뇌 일러스트(SVG):** Wikimedia Commons의 `Brain diagram without text.svg` (https://commons.wikimedia.org/wiki/File:Brain_diagram_without_text.svg). 원본은 Gray's Anatomy (20th U.S. edition, 1918) 그림 728이며 퍼블릭 도메인이다 (Commons 태그: PD-Gray, PD-scan). 영역별 채색을 위해 지시선 제거와 경로 ID 부여 등을 수정했다. 확인일: 2026-10-29.
+- **뇌 일러스트(SVG):** 외부에서 내려받은 이미지이다. **출처, 저작자, 라이선스를 확인하여 아래에 기입할 것.** `출처: [기입] / 저작자: [기입] / 라이선스: [기입]`
 - 글꼴: IBM Plex Sans, Noto Sans KR (SIL Open Font License, Google Fonts 제공)
-- 프로젝트 코드 라이선스: MIT License
+- 프로젝트 코드 라이선스: `[선택하여 기입, 예: MIT]`
 
 ## 12. 문서 목록
 
-- [기능명세서](기능명세서.md)
-- [시스템 아키텍처](system_architecture.md)
-- [개발일지](개발일지.md)
+- [기능명세서](docs/기능명세서.md)
+- [시스템 아키텍처](docs/system_architecture.md)
+- [개발일지](docs/개발일지.md)
+- [테스트 코드](tests/)
 
 ---
 *본 시스템은 교육용이며 진단 도구가 아닙니다.*

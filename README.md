@@ -183,9 +183,11 @@ python3 tests/compare_with_html.py     # Node.js가 있을 때
 
 ## 11. 출처 및 라이선스
 
-- **뇌 일러스트(SVG):** 외부에서 내려받은 이미지이다. **출처, 저작자, 라이선스를 확인하여 아래에 기입할 것.** `출처: [기입] / 저작자: [기입] / 라이선스: [기입]`
-- 글꼴: IBM Plex Sans, Noto Sans KR (SIL Open Font License, Google Fonts 제공)
-- 프로젝트 코드 라이선스: `[선택하여 기입, 예: MIT]`
+- ## 11. 출처 및 라이선스
+
+- **뇌 일러스트(SVG):** 출처: [Wikimedia Commons - File:Brain_diagram_without_text.svg](https://commons.wikimedia.org/wiki/File:Brain_diagram_without_text.svg) (*Gray's Anatomy*, 1918, Figure 728 기반) / 저자: Mysid (화살표 추가: Was a bee) / 라이선스: Public Domain (퍼블릭 도메인)
+- **글꼴:** IBM Plex Sans, Noto Sans KR (SIL Open Font License, Google Fonts 제공)
+- **프로젝트 코드 라이선스:** `MIT`
 
 ## 12. 문서 목록
 

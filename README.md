@@ -175,9 +175,9 @@ python3 tests/compare_with_html.py     # Node.js가 있을 때
 | Harrison, Y., & Horne, J. A. (2000). The impact of sleep deprivation on decision making: a review. *J Exp Psychol Appl*, 6(3), 236–249. | 데이터베이스에서 확인 |
 | Boksem, M. A. S., & Tops, M. (2008). Mental fatigue: costs and benefits. *Brain Res Rev*, 59(1), 125–139. | 데이터베이스에서 확인 |
 | Rosenfield, M. (2011). Computer vision syndrome: a review of ocular causes and potential treatments. *Ophthalmic Physiol Opt*, 31(5), 502–515. | 데이터베이스에서 확인 |
-| Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F. (2003). The cumulative cost of additional wakefulness. *Sleep*, 26(2), 117–126. | 서지 정보 확인 필요 |
-| Hart, S. G., & Staveland, L. E. (1988). Development of NASA-TLX. *Advances in Psychology*, 52, 139–183. | 서지 정보 확인 필요 |
-| Åkerstedt, T., & Gillberg, M. (1990). Subjective and objective sleepiness in the active individual. *Int J Neurosci*, 52, 29–37. (검증 계획에서 사용 예정) | 서지 정보 확인 필요 |
+| Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F. (2003). The cumulative cost of additional wakefulness. *Sleep*, 26(2), 117–126. | 데이터베이스에서 확인 |
+| Hart, S. G., & Staveland, L. E. (1988). Development of NASA-TLX. *Advances in Psychology*, 52, 139–183. | 데이터베이스에서 확인 |
+| Åkerstedt, T., & Gillberg, M. (1990). Subjective and objective sleepiness in the active individual. *Int J Neurosci*, 52, 29–37. (검증 계획에서 사용 예정) | 데이터베이스에서 확인 |
 
 이 문헌들은 영향의 방향을 뒷받침할 뿐 본 모델의 가중치를 제공하지 않는다.
 

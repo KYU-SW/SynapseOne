@@ -248,7 +248,7 @@ const ST={bad:{c:"var(--bad)",t:"критическая перегрузка"},w
 let sel="prefrontal",shown=0,res={};
 const status=s=>s<40?"bad":s<=70?"warn":"ok";
 function normalize(v){return{s:Math.min(1,(v.debt||0)/6),b:Math.min(1,v.blk/120),h:Math.min(1,v.hrs/10),c:v.cog/10,r:Math.min(1,v.scr/10)};}
-const DEC=.7,DEBT_K=.06,DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const DEC=.7,DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 const days=[[8,60,6,5,4],[7,75,7,6,5],[6.5,90,8,7,6],[6,105,9,8,7],[5,120,10,9,8],[8,45,4,4,3],[9,30,2,2,2]].map(([slp,blk,hrs,scr,cog])=>({slp,blk,hrs,scr,cog}));
 let cur=2;
 const K=8,MID=.5,IC={bad:"×",warn:"!",ok:"✓"};

@@ -127,7 +127,7 @@
 
 ## 7. 실행 방법
 
-1. 저장소를 내려받는다: `git clone <저장소 주소>`
+1. 저장소를 내려받는다: `git clone https://github.com/KYU-SW/SynapseOne`
 2. `index.html`을 웹 브라우저로 연다 (설치·서버 불필요). 최신 Chromium 계열 브라우저에서 개발·확인했으며, 다른 브라우저는 검증하지 않았다.
 3. 선택: GitHub Pages를 켜면 URL로 바로 실행할 수 있다 (Settings → Pages → Branch: main).
 4. 사용 방법
